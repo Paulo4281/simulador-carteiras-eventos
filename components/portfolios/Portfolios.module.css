@@ -1,0 +1,151 @@
+.card {
+  padding: 14px 16px 14px;
+  border-right: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.card:first-child {
+  padding-left: 0;
+}
+
+.card:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.key {
+  align-self: center;
+  width: 14px;
+  height: 2px;
+  flex: none;
+}
+
+.name {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.client {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.value {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.stats dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+
+.money {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.allocation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+}
+
+.segment {
+  flex-basis: 0;
+  min-width: 2px;
+  border-radius: 1px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend .empty {
+  color: var(--ink-3);
+}
+
+.swatch {
+  width: 8px;
+  height: 8px;
+  flex: none;
+}
+
+.legendLabel {
+  color: var(--ink-3);
+}
+
+.sensitivities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+}
+
+.sensitivities div {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.sensitivities dt {
+  color: var(--ink-3);
+}
+
+.sensitivities dd {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .card,
+  .card:first-child,
+  .card:last-child {
+    padding: 14px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .card:last-child {
+    border-bottom: 0;
+  }
+}

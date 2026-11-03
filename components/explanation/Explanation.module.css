@@ -1,0 +1,247 @@
+.panel {
+  padding-bottom: 8px;
+}
+
+.linkButton {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 12px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.placeholder {
+  padding: 16px 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.kicker {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.tag {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+.manual {
+  font-style: italic;
+}
+
+.headline {
+  margin-top: 4px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  max-width: 46ch;
+}
+
+.draw {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px 28px;
+  margin-top: 14px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.drawList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0;
+}
+
+.draw dd {
+  margin: 2px 0 0;
+  font-size: 17px;
+}
+
+.surpriseCell dd {
+  font-weight: 500;
+}
+
+.measure {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.summary {
+  margin-top: 12px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 72ch;
+}
+
+.curve {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 12px 0 4px;
+  font-size: 12px;
+}
+
+.curve div {
+  display: flex;
+  gap: 6px;
+}
+
+.curve dt {
+  color: var(--ink-3);
+}
+
+.curve dd {
+  margin: 0;
+}
+
+.table {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.caption {
+  padding-bottom: 6px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.table th,
+.table td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  padding-top: 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule-strong);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.rowHead {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.right {
+  text-align: right !important;
+}
+
+.impact {
+  font-weight: 500;
+}
+
+.formula {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.why {
+  color: var(--ink-2);
+  line-height: 1.45;
+  min-width: 260px;
+}
+
+.key {
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.footnote {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+@media (max-width: 860px) {
+  .headline {
+    font-size: 20px;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .caption {
+    display: block;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .table th,
+  .table td {
+    width: auto;
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .classTable tr > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+
+  .portfolioTable tr {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .portfolioTable tr > :nth-child(4) {
+    grid-column: 1 / -1;
+  }
+
+  .why {
+    min-width: 0;
+  }
+
+  .formula {
+    white-space: normal;
+  }
+}

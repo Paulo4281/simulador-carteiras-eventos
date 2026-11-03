@@ -1,0 +1,96 @@
+.controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 10px 0 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.groupLabel {
+  padding: 0;
+}
+
+.inline {
+  display: flex;
+  gap: 6px;
+}
+
+.button,
+.segment,
+.select,
+.input {
+  height: 30px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--paper);
+  font-size: 13px;
+}
+
+.button {
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--ink-3);
+}
+
+.button:disabled {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.primary {
+  min-width: 96px;
+  border-color: var(--rule-strong);
+  font-weight: 500;
+}
+
+.segmented {
+  display: flex;
+}
+
+.segment {
+  padding: 0 10px;
+  margin-left: -1px;
+  border-radius: 0;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+
+.segment:first-child {
+  margin-left: 0;
+  border-radius: 2px 0 0 2px;
+}
+
+.segment:last-child {
+  border-radius: 0 2px 2px 0;
+}
+
+.segment[aria-pressed='true'] {
+  position: relative;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.select {
+  padding: 0 6px;
+  max-width: 220px;
+}
+
+.input {
+  width: 110px;
+  padding: 0 8px;
+}

@@ -1,0 +1,188 @@
+/*
+ * Tokens. Referência: página de jornal econômico e terminal financeiro.
+ * Cores de série e da barra de alocação validadas (contraste e daltonismo)
+ * contra a superfície de cada modo.
+ */
+:root {
+  --paper: #f3efe6;
+  --paper-sunk: #ebe6da;
+  --ink: #1b1a17;
+  --ink-2: #48443c;
+  --ink-3: #6f695d;
+  --rule: #d3cbbb;
+  --rule-strong: #1b1a17;
+  --up: #2c6a3c;
+  --down: #a3362a;
+  --flash: rgba(196, 160, 60, 0.28);
+  --focus: #2a5fa8;
+
+  --series-conservative: #2a5fa8;
+  --series-moderate: #b5690f;
+  --series-aggressive: #7d4596;
+  --series-cdi: #8f897b;
+
+  --asset-floating: #b5aa92;
+  --asset-nominal: #968a70;
+  --asset-inflationLinked: #756a53;
+  --asset-equityBr: #514939;
+  --asset-offshore: #2e2a21;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #171614;
+    --paper-sunk: #1f1e1b;
+    --ink: #e8e3d8;
+    --ink-2: #bdb7aa;
+    --ink-3: #938d80;
+    --rule: #37342e;
+    --rule-strong: #e8e3d8;
+    --up: #7bb88a;
+    --down: #e2826f;
+    --flash: rgba(214, 178, 80, 0.22);
+    --focus: #4f8ad8;
+
+    --series-conservative: #4f8ad8;
+    --series-moderate: #c98020;
+    --series-aggressive: #a46ccc;
+    --series-cdi: #6f6a60;
+
+    --asset-floating: #544e43;
+    --asset-nominal: #736c5f;
+    --asset-inflationLinked: #958e7f;
+    --asset-equityBr: #bab3a3;
+    --asset-offshore: #e3ddd0;
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --paper: #171614;
+  --paper-sunk: #1f1e1b;
+  --ink: #e8e3d8;
+  --ink-2: #bdb7aa;
+  --ink-3: #938d80;
+  --rule: #37342e;
+  --rule-strong: #e8e3d8;
+  --up: #7bb88a;
+  --down: #e2826f;
+  --flash: rgba(214, 178, 80, 0.22);
+  --focus: #4f8ad8;
+
+  --series-conservative: #4f8ad8;
+  --series-moderate: #c98020;
+  --series-aggressive: #a46ccc;
+  --series-cdi: #6f6a60;
+
+  --asset-floating: #544e43;
+  --asset-nominal: #736c5f;
+  --asset-inflationLinked: #958e7f;
+  --asset-equityBr: #bab3a3;
+  --asset-offshore: #e3ddd0;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Utilitários compartilhados */
+
+.num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  white-space: nowrap;
+}
+
+.label {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.up {
+  color: var(--up);
+}
+
+.down {
+  color: var(--down);
+}
+
+.flat {
+  color: var(--ink-3);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A única animação do projeto: destaque breve no número que mudou. */
+@keyframes flash {
+  from {
+    background-color: var(--flash);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+.flash {
+  animation: flash 900ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash {
+    animation: none;
+  }
+}

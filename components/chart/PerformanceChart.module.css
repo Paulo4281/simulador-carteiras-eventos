@@ -1,0 +1,191 @@
+.section {
+  padding-bottom: 8px;
+}
+
+.linkButton {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 12px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 10px 0 4px;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendNote {
+  color: var(--ink-3);
+}
+
+.plot {
+  position: relative;
+  height: 260px;
+  touch-action: pan-y;
+}
+
+.plot:focus-visible {
+  outline-offset: 4px;
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.zero {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.tick {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  fill: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.eventTick {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.leader {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1;
+}
+
+.endDot {
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.endLabel {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 11px;
+  fill: var(--ink-2);
+}
+
+.endValue {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  fill: var(--ink);
+}
+
+.crosshair {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  min-width: 170px;
+  max-width: 240px;
+  padding: 8px 10px;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.flipped {
+  transform: translateX(-100%);
+}
+
+.tooltipDay {
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.tooltip ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tooltip li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.6;
+}
+
+.tooltip strong {
+  min-width: 56px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.tooltip li span {
+  color: var(--ink-3);
+}
+
+.tooltipEvent {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.tableWrap {
+  max-height: 260px;
+  margin-top: 12px;
+  overflow: auto;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.table th,
+.table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+}
+
+.table th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  font-weight: 500;
+  color: var(--ink-3);
+}

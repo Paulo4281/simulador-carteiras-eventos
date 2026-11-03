@@ -1,0 +1,100 @@
+.bar {
+  border-bottom: 1px solid var(--rule);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0;
+}
+
+.cell {
+  padding: 10px 12px 10px;
+  border-right: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.cell:first-child {
+  padding-left: 0;
+}
+
+.cell:last-child {
+  border-right: 0;
+}
+
+.cell dt {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.value {
+  margin: 6px 0 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.change {
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
+.caption {
+  padding: 0 0 6px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cell {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cell:nth-child(4n) {
+    border-right: 0;
+  }
+
+  .cell:nth-child(4n + 1) {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cell,
+  .cell:nth-child(4n) {
+    border-right: 1px solid var(--rule);
+  }
+
+  .cell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .cell:nth-child(4n + 1) {
+    padding-left: 12px;
+  }
+
+  .cell:nth-child(2n + 1) {
+    padding-left: 0;
+  }
+
+  .value {
+    font-size: 18px;
+  }
+}
