@@ -2,7 +2,9 @@
 
 Três carteiras fictícias de clientes reagem, em tempo real, a decisões do Copom, surpresas de inflação e movimentos do dólar. Cada movimento vem com a conta e com a explicação, geradas a partir dos números da própria simulação.
 
-![Simulação rodando: indicadores, carteiras, último evento e feed de notícias](docs/simulacao.gif)
+![Simulação rodando, acelerada: indicadores, carteiras, explicação de cada evento, rentabilidade acumulada e feed de notícias](docs/simulacao.gif)
+
+<sub>GIF acelerado cerca de 8 vezes. Na simulação real, há um evento a cada 15 segundos.</sub>
 
 > Simulação educativa. Não é recomendação nem previsão de mercado. Carteiras, clientes, manchetes e indicadores são fictícios.
 
