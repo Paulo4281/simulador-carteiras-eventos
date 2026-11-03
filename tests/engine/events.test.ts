@@ -173,7 +173,7 @@ describe('exemplo numérico do README', () => {
     expect(byPortfolio).toEqual(['−0,26%', '−0,37%', '−0,48%']);
   });
 
-  it('sensibilidade a juros das carteiras na tabela de parâmetros', () => {
+  it('sensibilidade a juros das carteiras', () => {
     const values = PORTFOLIOS.map((p) => formatReturn(-rateSensitivity(p.weights) / 100));
     expect(values).toEqual(['−2,10%', '−2,58%', '−2,95%']);
   });
