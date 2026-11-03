@@ -2,6 +2,8 @@
 
 Três carteiras fictícias reagindo a Copom, IPCA e dólar, com a conta de cada movimento.
 
+**Acesse: [simulador-carteiras-eventos.vercel.app](https://simulador-carteiras-eventos.vercel.app)**
+
 ![Simulação rodando](docs/simulacao.gif)
 
 <sub>GIF acelerado ~8x. Na simulação, sai um evento a cada 15 s.</sub>
@@ -58,21 +60,6 @@ Os parâmetros ficam em [`lib/engine/config.ts`](lib/engine/config.ts). Os coefi
 | Conservadora | 50% | 20% | 20% | 10% | | R$ 500 mil |
 | Moderada | 30% | 15% | 20% | 25% | 10% | R$ 1 mi |
 | Arrojada | 10% | 10% | 15% | 45% | 20% | R$ 2 mi |
-
-## Como rodar
-
-```bash
-npm install
-npm run dev     # http://localhost:3000
-npm test
-npm run build   # site estático em out/
-```
-
-A simulação é determinística: a mesma seed na URL (`?seed=4281`) repete a mesma sequência de eventos. O intervalo entre eventos e o que aparece na tela ficam em [`config/app.ts`](config/app.ts).
-
-## Testes
-
-132 testes em Vitest. Cobrem as regras (prefixado sobe quando a taxa cai, pós não é remarcado, mais duration perde mais) e uma auditoria que roda ~2.500 eventos conferindo a direção de cada classe e carteira.
 
 ## Limitações
 
