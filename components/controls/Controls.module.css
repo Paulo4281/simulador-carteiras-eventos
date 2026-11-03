@@ -27,7 +27,6 @@
 }
 
 .button,
-.segment,
 .select,
 .input {
   height: 30px;
@@ -57,32 +56,12 @@
   font-weight: 500;
 }
 
-.segmented {
+.readonly {
   display: flex;
-}
-
-.segment {
-  padding: 0 10px;
-  margin-left: -1px;
-  border-radius: 0;
-  cursor: pointer;
-  color: var(--ink-2);
-}
-
-.segment:first-child {
-  margin-left: 0;
-  border-radius: 2px 0 0 2px;
-}
-
-.segment:last-child {
-  border-radius: 0 2px 2px 0;
-}
-
-.segment[aria-pressed='true'] {
-  position: relative;
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  align-items: center;
+  height: 30px;
+  margin: 0;
+  font-size: 13px;
 }
 
 .select {

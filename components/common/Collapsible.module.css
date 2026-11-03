@@ -1,0 +1,51 @@
+.collapsible {
+  margin-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0 8px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:hover .state {
+  color: var(--ink);
+}
+
+.title {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Indicador em texto, sem ícone: diz o que o clique vai fazer. */
+.state {
+  font-size: 12px;
+  color: var(--ink-3);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.state::after {
+  content: 'Mostrar';
+}
+
+.collapsible[open] > .summary .state::after {
+  content: 'Ocultar';
+}
+
+.content {
+  padding-bottom: 4px;
+}

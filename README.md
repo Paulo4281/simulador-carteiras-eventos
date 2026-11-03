@@ -17,7 +17,7 @@ Este projeto modela essas regras de forma explícita e testável e explica cada 
 ## Como funciona
 
 - **1 tick = 1 dia útil.** A cada dia, cada classe recebe o rendimento do dia (o carrego), calculado com as taxas vigentes.
-- **Um evento a cada 5 dias úteis.** O controle de velocidade escolhe quantos segundos reais separam dois eventos (5, 10, 20 ou 30 s). Ele muda só o ritmo, não o resultado.
+- **Um evento a cada 5 dias úteis, ou 15 segundos reais.** O intervalo é fixo e só muda no código, em [`config/app.ts`](config/app.ts). Ele altera só o ritmo, não o resultado.
 - **Determinística.** A mesma seed com as mesmas ações produz exatamente o mesmo estado. A seed fica na URL (`?seed=4281`) e pode ser trocada na tela.
 - **Evento manual.** É possível disparar um evento específico ou aleatório. Ele acontece no dia seguinte e reinicia a contagem até o próximo.
 - **Ordem dentro do dia:** primeiro o carrego, com as taxas antigas, depois o evento. Uma Selic nova só rende a partir do dia útil seguinte, como no mercado.
@@ -142,7 +142,24 @@ Nenhuma frase é fixa por evento. O motor guarda cada impacto como componentes n
 > **Moderada −0,26%** (−R$ 2.553)
 > O que mais pesou foi Ações Brasil (−0,40 p.p.). Exterior (USD) foi na direção contrária (+0,32 p.p.).
 
-Clicar num evento do feed mostra a explicação dele. O botão "Voltar ao último" retorna ao evento mais recente.
+Clicar num evento do feed mostra a explicação dele. O botão "Voltar ao último" retorna ao evento mais recente. As tabelas de impacto e o gráfico de rentabilidade podem ser recolhidos pelo título; começam abertos.
+
+## Interface
+
+- **Topo:** indicadores atuais, com a variação causada pelo último evento.
+- **Controles:** pausar, disparar evento, seed e reiniciar.
+- **Carteiras:** patrimônio, variação do dia e acumulada, e um gráfico de pizza com a alocação atual.
+- **Último evento:** manchete, esperado × realizado × surpresa, a leitura do evento e as tabelas de impacto.
+- **Rentabilidade acumulada:** as três carteiras e o CDI.
+- **Lateral:** feed de notícias, do mais recente para o mais antigo.
+
+Algumas opções de exibição ficam em [`config/app.ts`](config/app.ts) e não aparecem para o usuário:
+
+| Opção | Padrão | O que faz |
+|---|---|---|
+| `eventIntervalSeconds` | `15` | segundos reais entre dois eventos |
+| `showEventInterval` | `true` | mostra o intervalo, só para leitura, na barra de controles |
+| `showPortfolioSensitivities` | `false` | mostra nos cards quanto a carteira varia com +1 p.p. nos juros e +1% no dólar |
 
 ## Como rodar
 
@@ -163,7 +180,8 @@ O build é uma exportação estática: a pasta `out/` pode ser servida por qualq
 
 ```
 app/                  layout, página e tokens de cor (globals.css)
-components/           interface: indicadores, carteiras, explicação, gráfico, feed, controles
+config/app.ts         opções da interface (intervalo entre eventos, o que exibir)
+components/           interface: indicadores, carteiras (pizza), explicação, gráfico, feed, controles
 hooks/useSimulation   liga o motor ao relógio do navegador (useReducer + setInterval)
 lib/engine/           motor em funções puras, sem React
   config.ts           todos os parâmetros do modelo
@@ -182,7 +200,7 @@ tests/engine/         testes do motor
 
 ## Testes
 
-São 92 testes, organizados em quatro arquivos:
+São 132 testes, organizados em cinco arquivos:
 - `pricing.test.ts`:
   - o prefixado valoriza quando a taxa cai, exatamente −duration × Δtaxa;
   - com a mesma queda de taxa, o IPCA+ (duration maior) valoriza mais que o prefixado;
@@ -209,6 +227,11 @@ São 92 testes, organizados em quatro arquivos:
   - "já estava no preço" quando não há surpresa;
   - a conta exibida bate com o impacto;
   - a formatação pt-BR.
+- `reactions.test.ts`, a auditoria de ponta a ponta:
+  - roda o fluxo completo da simulação para as 10 variantes de evento (corte e alta em linha, acima e abaixo do esperado; IPCA acima e abaixo; dólar em alta e em queda);
+  - confere a direção de cada indicador, classe e carteira contra uma matriz escrita a partir da lógica de mercado, além da manchete e da leitura do evento;
+  - confere a ordem entre as carteiras (por exemplo: na alta do dólar, quem tem mais exterior perde menos);
+  - repete as regras de direção em cerca de 2.500 eventos de cinco simulações longas.
 
 ## Limitações do modelo
 
@@ -227,4 +250,4 @@ São 92 testes, organizados em quatro arquivos:
 
 ## Stack
 
-Next.js (App Router) com exportação estática, React, TypeScript e Vitest. O gráfico é SVG próprio, sem biblioteca. O estilo usa CSS Modules com tokens de cor para os modos claro e escuro. As fontes são IBM Plex Serif (títulos e manchetes), IBM Plex Sans (rótulos) e IBM Plex Mono (números tabulares).
+Next.js (App Router) com exportação estática, React, TypeScript e Vitest. Os gráficos (linhas e pizzas) são SVG próprio, sem biblioteca. O estilo usa CSS Modules com tokens de cor para os modos claro e escuro. As fontes são IBM Plex Serif (títulos e manchetes), IBM Plex Sans (rótulos) e IBM Plex Mono (números tabulares).

@@ -12,7 +12,7 @@ import {
 import { PORTFOLIOS, type HistoryPoint, type MarketEvent, type PortfolioId } from '@/lib/engine';
 import { formatNumber, formatReturn } from '@/lib/format';
 import { cx } from '@/lib/ui';
-import { SectionHeader } from '../common/SectionHeader';
+import { Collapsible } from '../common/Collapsible';
 import styles from './PerformanceChart.module.css';
 
 const HEIGHT = 260;
@@ -188,161 +188,162 @@ export function PerformanceChart({ history, events }: PerformanceChartProps) {
   const flipTooltip = tooltipLeft > width - 220;
 
   return (
-    <section aria-labelledby="grafico-titulo" className={styles.section}>
-      <SectionHeader id="grafico-titulo" title="Rentabilidade acumulada">
-        <button type="button" className={styles.linkButton} onClick={() => setShowTable((v) => !v)}>
-          {showTable ? 'Ocultar tabela' : 'Ver em tabela'}
-        </button>
-      </SectionHeader>
-
-      <ul className={styles.legend}>
-        {series.map((s) => (
-          <li key={s.id}>
-            <svg width="16" height="8" aria-hidden>
-              <line x1="0" x2="16" y1="4" y2="4" stroke={s.color} strokeWidth={s.width} strokeLinecap="round" />
-            </svg>
-            {s.name}
-          </li>
-        ))}
-        <li className={styles.legendNote}>
-          <svg width="8" height="8" aria-hidden>
-            <line x1="4" x2="4" y1="1" y2="8" stroke="var(--ink-3)" strokeWidth="1" />
-          </svg>
-          dia com evento
-        </li>
-      </ul>
-
-      <div
-        ref={containerRef}
-        className={styles.plot}
-        tabIndex={0}
-        role="group"
-        aria-label={`Rentabilidade acumulada de D+0 a D+${lastDay}. ${series
-          .map((s) => `${s.name} ${formatReturn(s.values[lastIndex] ?? 0)}`)
-          .join(', ')}. Use as setas para percorrer os dias.`}
-        onPointerMove={(e) => setHoverIndex(indexFromPointer(e))}
-        onPointerLeave={() => setHoverIndex(null)}
-        onFocus={() => setHoverIndex(lastIndex)}
-        onBlur={() => setHoverIndex(null)}
-        onKeyDown={onKeyDown}
-      >
-        {width > 0 && (
-          <svg width={width} height={HEIGHT} className={styles.svg} aria-hidden>
-            {domain.ticks.map((t) => (
-              <g key={t}>
-                <line
-                  x1={margin.left}
-                  x2={margin.left + innerW}
-                  y1={y(t)}
-                  y2={y(t)}
-                  className={t === 0 ? styles.zero : styles.grid}
-                />
-                <text x={margin.left - 8} y={y(t)} dy="0.32em" textAnchor="end" className={styles.tick}>
-                  {pct(t)}
-                </text>
-              </g>
+    <section aria-label="Rentabilidade acumulada" className={styles.section}>
+      <Collapsible title="Rentabilidade acumulada">
+        <div className={styles.toolbar}>
+          <ul className={styles.legend}>
+            {series.map((s) => (
+              <li key={s.id}>
+                <svg width="16" height="8" aria-hidden>
+                  <line x1="0" x2="16" y1="4" y2="4" stroke={s.color} strokeWidth={s.width} strokeLinecap="round" />
+                </svg>
+                {s.name}
+              </li>
             ))}
+            <li className={styles.legendNote}>
+              <svg width="8" height="8" aria-hidden>
+                <line x1="4" x2="4" y1="1" y2="8" stroke="var(--ink-3)" strokeWidth="1" />
+              </svg>
+              dia com evento
+            </li>
+          </ul>
+          <button type="button" className={styles.linkButton} onClick={() => setShowTable((v) => !v)}>
+            {showTable ? 'Ocultar tabela' : 'Ver em tabela'}
+          </button>
+        </div>
 
-            {xTicks(maxDay).map((d) => (
-              <text key={d} x={x(d)} y={HEIGHT - 6} textAnchor="middle" className={styles.tick}>
-                D+{d}
-              </text>
-            ))}
-
-            {events.map((e) => (
-              <line
-                key={e.id}
-                x1={x(e.day)}
-                x2={x(e.day)}
-                y1={margin.top + innerH - 5}
-                y2={margin.top + innerH}
-                className={styles.eventTick}
-              />
-            ))}
-
-            {paths.map((p) => (
-              <path
-                key={p.id}
-                d={p.d}
-                fill="none"
-                stroke={p.color}
-                strokeWidth={p.width}
-                strokeLinejoin="round"
-                strokeLinecap="round"
-              />
-            ))}
-
-            {!compact &&
-              series.map((s, i) => {
-                const yEnd = endTargets[i]!;
-                const yLabel = endLabels[i]!;
-                const xEnd = x(lastDay);
-                return (
-                  <g key={s.id}>
-                    {Math.abs(yLabel - yEnd) > 1 && (
-                      <polyline
-                        points={`${xEnd + 6},${yEnd} ${xEnd + 12},${yLabel} ${xEnd + 16},${yLabel}`}
-                        className={styles.leader}
-                      />
-                    )}
-                    <circle cx={xEnd} cy={yEnd} r={3.5} fill={s.color} className={styles.endDot} />
-                    <text x={xEnd + 20} y={yLabel} dy="0.32em" className={styles.endLabel}>
-                      <tspan>{s.name}</tspan>
-                      <tspan className={styles.endValue} dx="6">
-                        {formatReturn(s.values[lastIndex] ?? 0)}
-                      </tspan>
-                    </text>
-                  </g>
-                );
-              })}
-
-            {activePoint && (
-              <g>
-                <line
-                  x1={x(activePoint.day)}
-                  x2={x(activePoint.day)}
-                  y1={margin.top}
-                  y2={margin.top + innerH}
-                  className={styles.crosshair}
-                />
-                {series.map((s) => (
-                  <circle
-                    key={s.id}
-                    cx={x(activePoint.day)}
-                    cy={y(s.values[active!] ?? 0)}
-                    r={4}
-                    fill={s.color}
-                    className={styles.endDot}
+        <div
+          ref={containerRef}
+          className={styles.plot}
+          tabIndex={0}
+          role="group"
+          aria-label={`Rentabilidade acumulada de D+0 a D+${lastDay}. ${series
+            .map((s) => `${s.name} ${formatReturn(s.values[lastIndex] ?? 0)}`)
+            .join(', ')}. Use as setas para percorrer os dias.`}
+          onPointerMove={(e) => setHoverIndex(indexFromPointer(e))}
+          onPointerLeave={() => setHoverIndex(null)}
+          onFocus={() => setHoverIndex(lastIndex)}
+          onBlur={() => setHoverIndex(null)}
+          onKeyDown={onKeyDown}
+        >
+          {width > 0 && (
+            <svg width={width} height={HEIGHT} className={styles.svg} aria-hidden>
+              {domain.ticks.map((t) => (
+                <g key={t}>
+                  <line
+                    x1={margin.left}
+                    x2={margin.left + innerW}
+                    y1={y(t)}
+                    y2={y(t)}
+                    className={t === 0 ? styles.zero : styles.grid}
                   />
-                ))}
-              </g>
-            )}
-          </svg>
-        )}
-
-        {activePoint && (
-          <div
-            className={cx(styles.tooltip, flipTooltip && styles.flipped)}
-            style={{ left: flipTooltip ? tooltipLeft - 12 : tooltipLeft + 12, top: margin.top }}
-          >
-            <p className={cx('num', styles.tooltipDay)}>D+{activePoint.day}</p>
-            <ul>
-              {series.map((s) => (
-                <li key={s.id}>
-                  <svg width="12" height="8" aria-hidden>
-                    <line x1="0" x2="12" y1="4" y2="4" stroke={s.color} strokeWidth="2" />
-                  </svg>
-                  <strong className="num">{formatReturn(s.values[active!] ?? 0)}</strong>
-                  <span>{s.name}</span>
-                </li>
+                  <text x={margin.left - 8} y={y(t)} dy="0.32em" textAnchor="end" className={styles.tick}>
+                    {pct(t)}
+                  </text>
+                </g>
               ))}
-            </ul>
-            {activeEvent && <p className={styles.tooltipEvent}>{activeEvent.headline}</p>}
-          </div>
-        )}
-      </div>
 
-      {showTable && <HistoryTable history={history} events={events} />}
+              {xTicks(maxDay).map((d) => (
+                <text key={d} x={x(d)} y={HEIGHT - 6} textAnchor="middle" className={styles.tick}>
+                  D+{d}
+                </text>
+              ))}
+
+              {events.map((e) => (
+                <line
+                  key={e.id}
+                  x1={x(e.day)}
+                  x2={x(e.day)}
+                  y1={margin.top + innerH - 5}
+                  y2={margin.top + innerH}
+                  className={styles.eventTick}
+                />
+              ))}
+
+              {paths.map((p) => (
+                <path
+                  key={p.id}
+                  d={p.d}
+                  fill="none"
+                  stroke={p.color}
+                  strokeWidth={p.width}
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
+              ))}
+
+              {!compact &&
+                series.map((s, i) => {
+                  const yEnd = endTargets[i]!;
+                  const yLabel = endLabels[i]!;
+                  const xEnd = x(lastDay);
+                  return (
+                    <g key={s.id}>
+                      {Math.abs(yLabel - yEnd) > 1 && (
+                        <polyline
+                          points={`${xEnd + 6},${yEnd} ${xEnd + 12},${yLabel} ${xEnd + 16},${yLabel}`}
+                          className={styles.leader}
+                        />
+                      )}
+                      <circle cx={xEnd} cy={yEnd} r={3.5} fill={s.color} className={styles.endDot} />
+                      <text x={xEnd + 20} y={yLabel} dy="0.32em" className={styles.endLabel}>
+                        <tspan>{s.name}</tspan>
+                        <tspan className={styles.endValue} dx="6">
+                          {formatReturn(s.values[lastIndex] ?? 0)}
+                        </tspan>
+                      </text>
+                    </g>
+                  );
+                })}
+
+              {activePoint && (
+                <g>
+                  <line
+                    x1={x(activePoint.day)}
+                    x2={x(activePoint.day)}
+                    y1={margin.top}
+                    y2={margin.top + innerH}
+                    className={styles.crosshair}
+                  />
+                  {series.map((s) => (
+                    <circle
+                      key={s.id}
+                      cx={x(activePoint.day)}
+                      cy={y(s.values[active!] ?? 0)}
+                      r={4}
+                      fill={s.color}
+                      className={styles.endDot}
+                    />
+                  ))}
+                </g>
+              )}
+            </svg>
+          )}
+
+          {activePoint && (
+            <div
+              className={cx(styles.tooltip, flipTooltip && styles.flipped)}
+              style={{ left: flipTooltip ? tooltipLeft - 12 : tooltipLeft + 12, top: margin.top }}
+            >
+              <p className={cx('num', styles.tooltipDay)}>D+{activePoint.day}</p>
+              <ul>
+                {series.map((s) => (
+                  <li key={s.id}>
+                    <svg width="12" height="8" aria-hidden>
+                      <line x1="0" x2="12" y1="4" y2="4" stroke={s.color} strokeWidth="2" />
+                    </svg>
+                    <strong className="num">{formatReturn(s.values[active!] ?? 0)}</strong>
+                    <span>{s.name}</span>
+                  </li>
+                ))}
+              </ul>
+              {activeEvent && <p className={styles.tooltipEvent}>{activeEvent.headline}</p>}
+            </div>
+          )}
+        </div>
+
+        {showTable && <HistoryTable history={history} events={events} />}
+      </Collapsible>
     </section>
   );
 }

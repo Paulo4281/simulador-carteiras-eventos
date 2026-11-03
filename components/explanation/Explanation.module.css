@@ -113,19 +113,8 @@
 
 .table {
   width: 100%;
-  margin-top: 18px;
   border-collapse: collapse;
   font-size: 13px;
-}
-
-.caption {
-  padding-bottom: 6px;
-  text-align: left;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink);
 }
 
 .table th,
@@ -204,10 +193,6 @@
   .table td {
     display: block;
     width: 100%;
-  }
-
-  .caption {
-    display: block;
   }
 
   .table tr {

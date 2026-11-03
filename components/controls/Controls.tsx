@@ -1,16 +1,14 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { APP_CONFIG } from '@/config/app';
 import { EVENT_KINDS, EVENT_LABELS, isEventAvailable, type EventKind, type MarketState } from '@/lib/engine';
-import { EVENT_INTERVALS, type EventInterval } from '@/hooks/useSimulation';
 import { cx, parseSeed } from '@/lib/ui';
 import styles from './Controls.module.css';
 
 interface ControlsProps {
   playing: boolean;
   onTogglePlaying: () => void;
-  intervalSeconds: EventInterval;
-  onIntervalChange: (value: EventInterval) => void;
   market: MarketState;
   onTrigger: (kind: EventKind | 'random') => void;
   seed: number;
@@ -20,8 +18,6 @@ interface ControlsProps {
 export function Controls({
   playing,
   onTogglePlaying,
-  intervalSeconds,
-  onIntervalChange,
   market,
   onTrigger,
   seed,
@@ -48,22 +44,12 @@ export function Controls({
         {playing ? 'Pausar' : 'Continuar'}
       </button>
 
-      <fieldset className={styles.group}>
-        <legend className={cx('label', styles.groupLabel)}>Intervalo entre eventos</legend>
-        <div className={styles.segmented}>
-          {EVENT_INTERVALS.map((value) => (
-            <button
-              key={value}
-              type="button"
-              className={styles.segment}
-              aria-pressed={intervalSeconds === value}
-              onClick={() => onIntervalChange(value)}
-            >
-              <span className="num">{value} s</span>
-            </button>
-          ))}
-        </div>
-      </fieldset>
+      {APP_CONFIG.showEventInterval && (
+        <dl className={styles.group}>
+          <dt className={cx('label', styles.groupLabel)}>Intervalo entre eventos</dt>
+          <dd className={cx('num', styles.readonly)}>{APP_CONFIG.eventIntervalSeconds} s</dd>
+        </dl>
+      )}
 
       <div className={styles.group}>
         <label htmlFor="evento-manual" className={cx('label', styles.groupLabel)}>

@@ -1,3 +1,4 @@
+import { APP_CONFIG } from '@/config/app';
 import {
   currentWeights,
   fxSensitivity,
@@ -9,7 +10,7 @@ import {
 import { formatBRL, formatBRLChange, formatReturn } from '@/lib/format';
 import { cx, tone } from '@/lib/ui';
 import { FlashNumber } from '../common/FlashNumber';
-import { AllocationBar } from './AllocationBar';
+import { AllocationPie } from './AllocationPie';
 import styles from './Portfolios.module.css';
 
 interface PortfolioCardProps {
@@ -26,8 +27,6 @@ export function PortfolioCard({ definition, portfolio, prices, lastEventId }: Po
   const dayReturn = portfolio.previousValue === 0 ? 0 : dayChange / portfolio.previousValue;
   const totalChange = portfolio.value - definition.initialValue;
   const totalReturn = totalChange / definition.initialValue;
-  const rates = rateSensitivity(weights);
-  const fx = fxSensitivity(weights);
 
   return (
     <article className={styles.card} aria-labelledby={`carteira-${definition.id}`}>
@@ -60,18 +59,24 @@ export function PortfolioCard({ definition, portfolio, prices, lastEventId }: Po
         </div>
       </dl>
 
-      <AllocationBar weights={weights} />
+      <AllocationPie weights={weights} />
 
-      <dl className={styles.sensitivities}>
-        <div title="Variação aproximada da carteira se todas as taxas subirem 1 p.p.">
-          <dt>Juros +1 p.p.</dt>
-          <dd className="num">{formatReturn(-rates / 100)}</dd>
-        </div>
-        <div title="Variação aproximada da carteira se o dólar subir 1%.">
-          <dt>Dólar +1%</dt>
-          <dd className="num">{formatReturn(fx / 100)}</dd>
-        </div>
-      </dl>
+      {APP_CONFIG.showPortfolioSensitivities && <Sensitivities weights={weights} />}
     </article>
+  );
+}
+
+function Sensitivities({ weights }: { weights: Allocation }) {
+  return (
+    <dl className={styles.sensitivities}>
+      <div title="Variação aproximada da carteira se todas as taxas subirem 1 p.p.">
+        <dt>Juros +1 p.p.</dt>
+        <dd className="num">{formatReturn(-rateSensitivity(weights) / 100)}</dd>
+      </div>
+      <div title="Variação aproximada da carteira se o dólar subir 1%.">
+        <dt>Dólar +1%</dt>
+        <dd className="num">{formatReturn(fxSensitivity(weights) / 100)}</dd>
+      </div>
+    </dl>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useReducer, useState } from 'react';
+import { APP_CONFIG } from '@/config/app';
 import {
   createInitialState,
   normalizeSeed,
@@ -26,30 +27,27 @@ function reducer(state: SimState, action: Action): SimState {
   }
 }
 
-/** Segundos reais entre dois eventos. Não altera o resultado, só o ritmo. */
-export const EVENT_INTERVALS = [5, 10, 20, 30] as const;
-export type EventInterval = (typeof EVENT_INTERVALS)[number];
+/** Intervalo entre ticks: um evento a cada APP_CONFIG.eventIntervalSeconds. */
+const TICK_MS = (APP_CONFIG.eventIntervalSeconds * 1000) / SIMULATION.daysBetweenEvents;
 
 /**
  * Liga o motor (funções puras) ao relógio do navegador. O motor avança um dia
- * útil por tick; com 5 dias entre eventos, um intervalo de 10 s dá um tick a
- * cada 2 s.
+ * útil por tick; com 5 dias entre eventos e 15 s por evento, há um tick a
+ * cada 3 s.
  */
 export function useSimulation(initialSeed: number) {
   const [state, dispatch] = useReducer(reducer, initialSeed, createInitialState);
   const [playing, setPlaying] = useState(true);
-  const [intervalSeconds, setIntervalSeconds] = useState<EventInterval>(10);
 
   useEffect(() => {
     if (!playing) return;
-    const ms = (intervalSeconds * 1000) / SIMULATION.daysBetweenEvents;
-    const id = window.setInterval(() => dispatch({ type: 'tick' }), ms);
+    const id = window.setInterval(() => dispatch({ type: 'tick' }), TICK_MS);
     return () => window.clearInterval(id);
-  }, [playing, intervalSeconds]);
+  }, [playing]);
 
   const trigger = useCallback((kind: EventKind | 'random') => dispatch({ type: 'trigger', kind }), []);
   const reset = useCallback((seed: number) => dispatch({ type: 'reset', seed: normalizeSeed(seed) }), []);
   const togglePlaying = useCallback(() => setPlaying((p) => !p), []);
 
-  return { state, playing, togglePlaying, intervalSeconds, setIntervalSeconds, trigger, reset };
+  return { state, playing, togglePlaying, trigger, reset };
 }

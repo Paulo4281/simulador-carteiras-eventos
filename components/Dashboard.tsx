@@ -40,8 +40,6 @@ export function Dashboard() {
       <Controls
         playing={sim.playing}
         onTogglePlaying={sim.togglePlaying}
-        intervalSeconds={sim.intervalSeconds}
-        onIntervalChange={sim.setIntervalSeconds}
         market={state.market}
         onTrigger={(kind) => {
           sim.trigger(kind);
