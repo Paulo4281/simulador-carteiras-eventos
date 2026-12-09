@@ -2,6 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
+import { APP_CONFIG } from '@/config/app';
 import { useSimulation } from '@/hooks/useSimulation';
 import { PORTFOLIOS } from '@/lib/engine';
 import { DEFAULT_SEED, parseSeed } from '@/lib/ui';
@@ -10,6 +11,7 @@ import { Disclaimer } from './common/Disclaimer';
 import { SectionHeader } from './common/SectionHeader';
 import { Controls } from './controls/Controls';
 import styles from './Dashboard.module.css';
+import { EventDialog, type EventDialogExit } from './events/EventDialog';
 import { EventFeed } from './events/EventFeed';
 import { EventExplanation } from './explanation/EventExplanation';
 import { IndicatorsBar } from './indicators/IndicatorsBar';
@@ -19,13 +21,37 @@ import { PortfolioCard } from './portfolios/PortfolioCard';
 export function Dashboard() {
   const searchParams = useSearchParams();
   const initialSeed = parseSeed(searchParams.get('seed')) ?? DEFAULT_SEED;
-  const sim = useSimulation(initialSeed);
+  const [pauseOnEvent, setPauseOnEvent] = useState<boolean>(APP_CONFIG.pauseOnEvent);
+  // Evento aberto no aviso. Enquanto houver um, o relógio da simulação fica parado.
+  const [spotlightId, setSpotlightId] = useState<number | null>(null);
+  const sim = useSimulation(initialSeed, spotlightId !== null);
   const { state } = sim;
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const latest = state.events.at(-1) ?? null;
   const selected = (selectedId !== null && state.events.find((e) => e.id === selectedId)) || latest;
   const isLatest = selected === latest;
+
+  // Cada evento novo (do relógio ou disparado à mão) abre o aviso.
+  const latestId = latest?.id ?? null;
+  const [seenId, setSeenId] = useState(latestId);
+  if (latestId !== seenId) {
+    setSeenId(latestId);
+    setSpotlightId(pauseOnEvent ? latestId : null);
+  }
+  const spotlight = spotlightId !== null ? state.events.find((e) => e.id === spotlightId) : undefined;
+
+  const exitSpotlight = (exit: EventDialogExit) => {
+    setSpotlightId(null);
+    if (exit !== 'explain') return;
+    // Ver a conta: a simulação fica parada para a leitura, no painel do evento.
+    sim.pause();
+    setSelectedId(null);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document
+      .getElementById('explicacao-titulo')
+      ?.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
 
   const reset = (seed: number) => {
     sim.reset(seed);
@@ -47,6 +73,8 @@ export function Dashboard() {
         }}
         seed={state.seed}
         onReset={reset}
+        pauseOnEvent={pauseOnEvent}
+        onPauseOnEventChange={setPauseOnEvent}
       />
 
       <div className={styles.layout}>
@@ -88,6 +116,8 @@ export function Dashboard() {
       </div>
 
       <Disclaimer />
+
+      {spotlight && <EventDialog key={spotlight.id} event={spotlight} onExit={exitSpotlight} />}
     </div>
   );
 }

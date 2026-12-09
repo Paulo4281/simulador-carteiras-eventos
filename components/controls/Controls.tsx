@@ -13,6 +13,9 @@ interface ControlsProps {
   onTrigger: (kind: EventKind | 'random') => void;
   seed: number;
   onReset: (seed: number) => void;
+  /** Se cada evento novo para a simulação e abre em destaque. */
+  pauseOnEvent: boolean;
+  onPauseOnEventChange: (value: boolean) => void;
 }
 
 export function Controls({
@@ -22,6 +25,8 @@ export function Controls({
   onTrigger,
   seed,
   onReset,
+  pauseOnEvent,
+  onPauseOnEventChange,
 }: ControlsProps) {
   const [eventChoice, setEventChoice] = useState<EventKind | 'random'>('random');
   const [seedText, setSeedText] = useState(String(seed));
@@ -43,6 +48,15 @@ export function Controls({
       <button type="button" className={cx(styles.button, styles.primary)} onClick={onTogglePlaying}>
         {playing ? 'Pausar' : 'Continuar'}
       </button>
+
+      <label className={styles.check}>
+        <input
+          type="checkbox"
+          checked={pauseOnEvent}
+          onChange={(e) => onPauseOnEventChange(e.target.checked)}
+        />
+        Pausar a cada evento
+      </label>
 
       {APP_CONFIG.showEventInterval && (
         <dl className={styles.group}>

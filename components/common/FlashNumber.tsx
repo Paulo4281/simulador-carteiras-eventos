@@ -11,7 +11,7 @@ interface FlashNumberProps {
 }
 
 /**
- * Destaque breve no número que mudou: a única animação da interface.
+ * Destaque breve no número que mudou.
  * A chave muda a cada alteração, o que reinicia a animação CSS.
  */
 export function FlashNumber({ watch, children, className }: FlashNumberProps) {

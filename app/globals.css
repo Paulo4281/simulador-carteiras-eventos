@@ -167,7 +167,7 @@ select {
   border: 0;
 }
 
-/* A única animação do projeto: destaque breve no número que mudou. */
+/* Destaque breve no número que mudou. As outras animações ficam no aviso de evento. */
 @keyframes flash {
   from {
     background-color: var(--flash);

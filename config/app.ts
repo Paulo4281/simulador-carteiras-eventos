@@ -12,6 +12,12 @@ export const APP_CONFIG = {
    */
   eventIntervalSeconds: 15,
 
+  /**
+   * Valor inicial de "Pausar a cada evento": cada evento novo para a simulação
+   * e abre em destaque, com ilustração. A barra de controles permite desligar.
+   */
+  pauseOnEvent: true,
+
   /** Mostra na barra de controles o intervalo entre eventos (só leitura). */
   showEventInterval: true,
 

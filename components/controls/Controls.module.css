@@ -56,6 +56,20 @@
   font-weight: 500;
 }
 
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.check input {
+  margin: 0;
+  accent-color: var(--ink);
+}
+
 .readonly {
   display: flex;
   align-items: center;
